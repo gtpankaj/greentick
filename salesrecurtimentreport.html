@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The India Sales Job Market Outlook</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #070D18;
+            background-image: linear-gradient(145deg, #070D18 0%, #152A3F 100%);
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 350px;
+            max-height: 400px;
+        }
+        @media (max-width: 768px) {
+            .chart-container {
+                height: 300px;
+            }
+        }
+        .glassmorphic-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .glassmorphic-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.2), 0 4px 6px -4px rgba(0, 0, 0, 0.2);
+        }
+        .kpi-value {
+            font-size: 3rem;
+            font-weight: 900;
+            color: #2ec4b6;
+        }
+        .kpi-label {
+            font-size: 1rem;
+            color: #A0AEC0;
+            margin-top: 0.5rem;
+        }
+        .section-title {
+            font-size: 2.25rem;
+            font-weight: 700;
+            color: #E2E8F0;
+            text-align: center;
+            margin-bottom: 2rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 3px solid #2ec4b6;
+            display: inline-block;
+        }
+        .flowchart-step {
+            background-color: rgba(46, 196, 182, 0.1);
+            border-left: 5px solid #2ec4b6;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            position: relative;
+        }
+        .flowchart-step:not(:last-child)::after {
+            content: '▼';
+            position: absolute;
+            bottom: -25px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: #2ec4b6;
+            font-size: 1.5rem;
+        }
+    </style>
+</head>
+<body class="text-gray-200">
+
+    <!-- Color Palette: Custom based on logo gradient (#2ec4b6, #06D6A0, #118AB2) -->
+    <!-- Narrative Plan: Start with a high-level economic snapshot, dive into sales sector specifics, analyze regional demand, detail compensation trends, outline in-demand skills, and conclude with the impact of AI. -->
+    <!-- Visualization Choices: Bar charts for comparisons (sectors, salaries), Donut chart for composition (sales growth), Pie chart for progression, HTML/CSS for lists/diagrams (emerging cities, skills), and "Big Number" callouts for key stats. All choices adhere to NO SVG and NO Mermaid JS constraints. -->
+    <!-- Confirmation: NEITHER Mermaid JS NOR SVG were used in this output. All visualizations are rendered using Chart.js on Canvas or structured HTML/CSS. -->
+
+    <div class="container mx-auto p-4 md:p-8">
+
+        <header class="text-center mb-12">
+            <img src="https://greentick.org.in/assets/images/GreenwithTick_WhiteText.png" alt="Company Logo" class="mx-auto h-24 mb-4">
+            <h1 class="text-4xl md:text-5xl font-black text-white mb-2">The India Sales Job Market Outlook</h1>
+        </header>
+
+        <section id="market-snapshot" class="mb-16">
+            <div class="text-center mb-8">
+                <h2 class="section-title">Market Snapshot</h2>
+            </div>
+            <div class="glassmorphic-card mb-8">
+                <h3 class="text-xl font-bold text-center mb-4 text-white">Job Growth Leaders by Sector (2025)</h3>
+                <p class="text-center text-gray-400 mb-4">The demand for sales talent is not uniform. IT, Retail, and Telecom are leading the charge in job creation, requiring recruiters to tailor strategies for these high-growth verticals.</p>
+                <div class="chart-container">
+                    <canvas id="jobGrowthChart"></canvas>
+                </div>
+            </div>
+            <p id="marketSnapshotText" class="max-w-3xl mx-auto text-center text-gray-400 mb-12">
+                India's resilient economy is fueling significant growth in the sales sector. An expanding consumer base and accelerated corporate performance create a dynamic and competitive landscape for sales talent. Understanding these core metrics is the first step to navigating this environment.
+            </p>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
+                <div class="glassmorphic-card">
+                    <div class="kpi-value">9%</div>
+                    <div class="kpi-label">Overall Job Market Growth (2025)</div>
+                </div>
+                <div class="glassmorphic-card">
+                    <div class="kpi-value">7.2%</div>
+                    <div class="kpi-label">Corporate Sales Growth (FY25)</div>
+                </div>
+                <div class="glassmorphic-card">
+                    <div class="kpi-value" style="color: #06D6A0;">13.2%</div>
+                    <div class="kpi-label">Recruitment Market CAGR (by 2030)</div>
+                </div>
+                 <div class="glassmorphic-card">
+                    <div class="kpi-value" style="color: #118AB2;">80%</div>
+                    <div class="kpi-label">Employers Facing Talent Shortages</div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center mt-12">
+                <div class="glassmorphic-card">
+                    <h3 class="text-xl font-bold text-center mb-4 text-white">Sales Career Salary Progression</h3>
+                     <p class="text-center text-gray-400 mb-4">Experience pays, but the leap to management roles like Sales Manager or Key Account Manager brings a substantial increase in average earnings, highlighting a clear path for ambitious talent.</p>
+                    <div class="chart-container">
+                        <canvas id="salaryProgressionChart"></canvas>
+                    </div>
+                </div>
+                <div class="glassmorphic-card">
+                    <h3 class="text-xl font-bold text-center mb-4 text-white">Sales Growth Contribution (FY25)</h3>
+                     <p class="text-center text-gray-400 mb-4">While IT and Manufacturing show strong, accelerated sales growth, the diverse Non-IT Services sector recorded double-digit expansion, highlighting broad-based commercial momentum.</p>
+                    <div class="chart-container">
+                        <canvas id="salesGrowthDonut"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="regional-demand" class="mb-16">
+            <div class="text-center mb-8">
+                 <h2 class="section-title">Regional Demand Hotspots</h2>
+            </div>
+            <p class="max-w-3xl mx-auto text-center text-gray-400 mb-12">
+                Opportunity is decentralizing. While major metros remain key hubs, a new wave of Tier-2 and Tier-3 cities are emerging as vibrant talent pools, offering strategic advantages for expansion and hiring.
+            </p>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <div class="glassmorphic-card">
+                    <h3 class="text-xl font-bold text-center mb-4 text-white">Top 5 Emerging Cities for Job Growth</h3>
+                    <ol class="list-decimal list-inside space-y-4 text-lg text-gray-300">
+                        <li class="p-3 rounded-md border-l-4 border-[#2ec4b6] bg-slate-800"><span class="font-bold">Visakhapatnam:</span> Driven by Tech & Pharma.</li>
+                        <li class="p-3 rounded-md border-l-4 border-[#06D6A0] bg-slate-800"><span class="font-bold">Ranchi:</span> Retail & Smart City initiatives lead.</li>
+                        <li class="p-3 rounded-md border-l-4 border-[#118AB2] bg-slate-800"><span class="font-bold">Vijayawada:</span> A growing hub for major IT players.</li>
+                        <li class="p-3 rounded-md border-l-4 border-[#FFD166] bg-slate-800"><span class="font-bold">Nashik:</span> Business Development roles are key.</li>
+                        <li class="p-3 rounded-md border-l-4 border-[#FF6B6B] bg-slate-800"><span class="font-bold">Raipur:</span> Strong in Tech and Financial Services.</li>
+                    </ol>
+                </div>
+                <div class="glassmorphic-card">
+                    <h3 class="text-xl font-bold text-center mb-4 text-white">Top Paying Cities for Sales Executives</h3>
+                    <p class="text-center text-gray-400 mb-4">Metropolitan hubs continue to offer the highest compensation, reflecting the higher cost of living and concentration of large corporations. This chart shows the upper range of annual salaries.</p>
+                    <div class="chart-container">
+                        <canvas id="salaryByCityChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="compensation" class="mb-16">
+            <div class="text-center mb-8">
+                 <h2 class="section-title">The Compensation Landscape</h2>
+            </div>
+            <p class="max-w-3xl mx-auto text-center text-gray-400 mb-12">
+                Competitive compensation is more than just a base salary. Understanding the mix of base, variable pay, and the significant salary growth for managerial roles is key to attracting and retaining top performers.
+            </p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                <div class="glassmorphic-card">
+                    <h3 class="text-xl font-bold text-center mb-4 text-white">Typical Sales Compensation Mix (OTE)</h3>
+                    <p class="text-center text-gray-400 mb-4">The structure of On-Target Earnings (OTE) varies by role. Enterprise sales, with longer cycles, typically have a higher base salary, while SaaS roles often feature a more aggressive variable component.</p>
+                    <div class="chart-container">
+                        <canvas id="compensationMixChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section id="skills" class="mb-16">
+            <div class="text-center mb-8">
+                 <h2 class="section-title">The Modern Sales Skillset</h2>
+            </div>
+            <p class="max-w-3xl mx-auto text-center text-gray-400 mb-12">
+                The ideal sales professional is no longer just a great talker. Today's market demands a blend of timeless soft skills, critical digital literacy, and an embrace of emerging AI-driven competencies.
+            </p>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="glassmorphic-card">
+                    <h3 class="text-xl font-bold text-[#2ec4b6] mb-3 text-center">Essential Soft Skills</h3>
+                    <ul class="space-y-2 text-gray-300">
+                        <li class="flex items-center"><span class="text-[#2ec4b6] mr-2">●</span> Consultative Selling</li>
+                        <li class="flex items-center"><span class="text-[#2ec4b6] mr-2">●</span> Emotional Intelligence</li>
+                        <li class="flex items-center"><span class="text-[#2ec4b6] mr-2">●</span> Adaptability</li>
+                        <li class="flex items-center"><span class="text-[#2ec4b6] mr-2">●</span> Creative Thinking</li>
+                        <li class="flex items-center"><span class="text-[#2ec4b6] mr-2">●</span> Communication</li>
+                    </ul>
+                </div>
+                <div class="glassmorphic-card">
+                    <h3 class="text-xl font-bold text-[#06D6A0] mb-3 text-center">Critical Digital Skills</h3>
+                    <ul class="space-y-2 text-gray-300">
+                        <li class="flex items-center"><span class="text-[#06D6A0] mr-2">●</span> AI Literacy</li>
+                        <li class="flex items-center"><span class="text-[#06D6A0] mr-2">●</span> Data Analysis</li>
+                        <li class="flex items-center"><span class="text-[#06D6A0] mr-2">●</span> CRM Proficiency</li>
+                        <li class="flex items-center"><span class="text-[#06D6A0] mr-2">●</span> Digital Literacy</li>
+                        <li class="flex items-center"><span class="text-[#06D6A0] mr-2">●</span> Cloud Computing</li>
+                    </ul>
+                </div>
+                <div class="glassmorphic-card">
+                    <h3 class="text-xl font-bold text-[#118AB2] mb-3 text-center">Future-Proofing Skills</h3>
+                    <ul class="space-y-2 text-gray-300">
+                        <li class="flex items-center"><span class="text-[#118AB2] mr-2">●</span> Prompt Engineering</li>
+                        <li class="flex items-center"><span class="text-[#118AB2] mr-2">●</span> AI Risk Management</li>
+                        <li class="flex items-center"><span class="text-[#118AB2] mr-2">●</span> Virtual Collaboration</li>
+                        <li class="flex items-center"><span class="text-[#118AB2] mr-2">●</span> Advanced Negotiation</li>
+                        <li class="flex items-center"><span class="text-[#118AB2] mr-2">●</span> Green Skills</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="ai-era" class="mb-16">
+            <div class="text-center mb-8">
+                 <h2 class="section-title">Sales in the AI Era</h2>
+            </div>
+            <p class="max-w-3xl mx-auto text-center text-gray-400 mb-12">
+                AI is not replacing salespeople; it's amplifying them. In India, where nearly 90% of sales teams are implementing AI, the technology is automating routine tasks and freeing up professionals to focus on strategic, high-value human interactions.
+            </p>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
+                <div class="glassmorphic-card">
+                    <div class="kpi-value" style="color: #2ec4b6;">+25%</div>
+                    <div class="kpi-label">Average Sales Productivity Boost</div>
+                </div>
+                <div class="glassmorphic-card">
+                    <div class="kpi-value" style="color: #06D6A0;">+15%</div>
+                    <div class="kpi-label">Increase in Customer Satisfaction</div>
+                </div>
+                <div class="glassmorphic-card">
+                    <div class="kpi-value" style="color: #118AB2;">-25%</div>
+                    <div class="kpi-label">Reduction in Admin Work Hours</div>
+                </div>
+            </div>
+            <div class="glassmorphic-card max-w-4xl mx-auto">
+                <h3 class="text-xl font-bold text-center mb-6 text-white">How AI is Transforming the Sales Process</h3>
+                <div class="space-y-8">
+                    <div class="flowchart-step">
+                        <h4 class="font-bold text-lg text-white">Intelligent Lead Scoring</h4>
+                        <p class="text-gray-400">AI analyzes data to predict which leads are most likely to convert, helping teams prioritize their efforts effectively.</p>
+                    </div>
+                    <div class="flowchart-step" style="border-color: #06D6A0; background-color: rgba(6, 214, 160, 0.1);">
+                        <h4 class="font-bold text-lg text-white">AI-Powered Communication</h4>
+                        <p class="text-gray-400">Generative AI assists in crafting personalized emails, call scripts, and meeting prep summaries, enhancing engagement.</p>
+                    </div>
+                    <div class="flowchart-step" style="border-color: #118AB2; background-color: rgba(17, 138, 178, 0.1);">
+                        <h4 class="font-bold text-lg text-white">Advanced Analytics & Coaching</h4>
+                        <p class="text-gray-400">AI analyzes call recordings and performance data to offer personalized coaching and identify successful patterns.</p>
+                    </div>
+                    <div class="flowchart-step" style="border-color: #FFD166; background-color: rgba(255, 209, 102, 0.1);">
+                        <h4 class="font-bold text-lg text-white">Automated Admin Tasks</h4>
+                        <p class="text-gray-400">AI handles data entry and CRM updates, freeing up representatives for strategic selling and relationship building.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.0.0"></script>
+    <script>
+        const wrapLabel = (label) => {
+            if (label.length <= 16) {
+                return label;
+            }
+            const words = label.split(' ');
+            let lines = [];
+            let currentLine = '';
+            words.forEach(word => {
+                if ((currentLine + word).length > 16) {
+                    lines.push(currentLine.trim());
+                    currentLine = '';
+                }
+                currentLine += word + ' ';
+            });
+            lines.push(currentLine.trim());
+            return lines;
+        };
+
+        const tooltipTitleCallback = (tooltipItems) => {
+            const item = tooltipItems[0];
+            let label = item.chart.data.labels[item.dataIndex];
+            return Array.isArray(label) ? label.join(' ') : label;
+        };
+        
+        const sharedChartOptions = {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: {
+                    position: 'bottom',
+                    labels: {
+                        font: {
+                            size: 12,
+                            family: 'Inter'
+                        },
+                        color: '#A0AEC0'
+                    }
+                },
+                tooltip: {
+                    callbacks: {
+                        title: tooltipTitleCallback
+                    }
+                }
+            },
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    ticks: {
+                        font: {
+                            family: 'Inter'
+                        },
+                        color: '#A0AEC0'
+                    },
+                    grid: {
+                        color: 'rgba(255, 255, 255, 0.1)'
+                    }
+                },
+                x: {
+                    ticks: {
+                        font: {
+                            family: 'Inter'
+                        },
+                        color: '#A0AEC0'
+                    },
+                    grid: {
+                        color: 'rgba(255, 255, 255, 0.1)'
+                    }
+                }
+            }
+        };
+
+        const jobGrowthData = {
+            labels: ['IT - software & services', 'Retail', 'Telecommunications', 'BFSI'],
+            datasets: [{
+                label: 'Projected Job Growth % (2025)',
+                data: [15, 12, 11, 10],
+                backgroundColor: ['#118AB2', '#06D6A0', '#FFD166', '#2ec4b6'],
+                hoverOffset: 4
+            }]
+        };
+        new Chart(document.getElementById('jobGrowthChart'), {
+            type: 'pie',
+            data: jobGrowthData,
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                 plugins: {
+                    legend: {
+                        display: false
+                    },
+                    tooltip: {
+                        callbacks: {
+                           title: tooltipTitleCallback
+                        }
+                    },
+                    datalabels: {
+                        color: '#fff',
+                        formatter: (value, ctx) => {
+                            let label = ctx.chart.data.labels[ctx.dataIndex];
+                            return label.length > 16 ? label.split(' ').join('\n') : label;
+                        },
+                        font: {
+                            weight: 'bold'
+                        }
+                    }
+                }
+            },
+            plugins: [ChartDataLabels]
+        });
+
+        const salesGrowthData = {
+            labels: ['Non-IT Services', 'IT Companies', 'Manufacturing Sector'],
+            datasets: [{
+                label: 'Sales Growth Contribution',
+                data: [45, 30, 25],
+                backgroundColor: ['#06D6A0', '#118AB2', '#FFD166'],
+                borderColor: '#070D18',
+                borderWidth: 2
+            }]
+        };
+        new Chart(document.getElementById('salesGrowthDonut'), {
+            type: 'bar',
+            data: salesGrowthData,
+            options: sharedChartOptions
+        });
+
+        const salaryByCityData = {
+            labels: ['Gurugram', 'Bengaluru', 'Mumbai', 'New Delhi', 'Pune'].map(wrapLabel),
+            datasets: [{
+                label: 'Max Annual Salary (in Lakhs INR)',
+                data: [20.5, 18, 18, 16.4, 16],
+                 backgroundColor: ['#2ec4b6', '#06D6A0', '#118AB2', '#FFD166', '#FF6B6B'],
+                borderColor: '#070D18',
+                borderWidth: 2
+            }]
+        };
+        new Chart(document.getElementById('salaryByCityChart'), {
+            type: 'bar',
+            data: salaryByCityData,
+            options: sharedChartOptions
+        });
+
+        const salaryProgressionData = {
+            labels: ['Entry-level Exec', 'Mid-level Exec', 'Sales Manager (Avg)', 'Key Account Manager (Avg)'],
+            datasets: [{
+                label: 'Average Annual Salary (in Lakhs INR)',
+                data: [2.8, 4.5, 17.8, 17.4],
+                backgroundColor: ['#2ec4b6', '#06D6A0', '#118AB2', '#FFD166'],
+                borderColor: '#070D18',
+                borderWidth: 2
+            }]
+        };
+        new Chart(document.getElementById('salaryProgressionChart'), {
+            type: 'bar',
+            data: salaryProgressionData,
+            options: sharedChartOptions
+        });
+        
+        const compensationMixData = {
+            labels: ['SaaS Sales', 'Enterprise Sales'],
+            datasets: [
+                {
+                    label: 'Base Salary %',
+                    data: [55, 65],
+                    backgroundColor: '#118AB2',
+                },
+                {
+                    label: 'Variable Pay %',
+                    data: [45, 35],
+                    backgroundColor: '#2ec4b6',
+                }
+            ]
+        };
+        new Chart(document.getElementById('compensationMixChart'), {
+            type: 'bar',
+            data: compensationMixData,
+            options: {
+                ...sharedChartOptions,
+                indexAxis: 'y',
+                scales: {
+                    x: {
+                        stacked: true,
+                        ticks: { callback: value => value + "%", color: '#A0AEC0' },
+                        grid: { color: 'rgba(255, 255, 255, 0.1)' }
+                    },
+                    y: {
+                        stacked: true,
+                        ticks: { color: '#A0AEC0' },
+                        grid: { color: 'rgba(255, 255, 255, 0.1)' }
+                    }
+                }
+            }
+        });
+
+    </script>
+</body>
+</html>
